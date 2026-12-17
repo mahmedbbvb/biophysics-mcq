@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>بايو فزيكس · بنك الأسئلة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D8%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <h1 class="brand">بايو فزيكس</h1>
+    <div class="tabs">
+      <button class="tab is-active" id="tabHome" type="button">الأجزاء</button>
+      <button class="tab" id="tabQuiz" type="button">الأسئلة</button>
+      <button class="tab" id="tabMistakes" type="button">الأخطاء <span class="badge" id="mistakeBadge">0</span></button>
+    </div>
+  </div>
+  <div class="meta">
+    <span id="counter">…</span>
+    <span id="answeredCount" class="muted">…</span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+  <section id="homeView">
+    <div class="home-head">
+      <h2>الأجزاء</h2>
+      <p class="muted" id="homeSummary"></p>
+    </div>
+    <div class="lectures" id="specialList"></div>
+    <div class="lectures" id="lectureList"></div>
+    <div class="pagefoot">
+      <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
+      <button id="aboutBtnHome" type="button" class="foot-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="11.1" y="10.4" width="1.9" height="6.4" rx=".95" fill="currentColor"/><circle cx="12.05" cy="7.7" r="1.15" fill="currentColor"/></svg>
+        <span>عن التطبيق</span>
+      </button>
+      <button id="clearBtnHome" type="button" class="foot-btn danger">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.4 7V5.2c0-.7.6-1.2 1.2-1.2h2.8c.7 0 1.2.5 1.2 1.2V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.6 7.4l.8 11c.05.7.6 1.2 1.3 1.2h6.6c.7 0 1.25-.5 1.3-1.2l.8-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>مسح البيانات</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="quizView" hidden>
+    <div class="qhead">
+      <span class="qchip" id="qChip">Q1</span>
+      <span class="qchip lec" id="qLec">ج1</span>
+      <span class="qchip derived" id="qDerived" hidden>إجابة مستنبطة</span>
+    </div>
+    <div class="qcard">
+      <p class="qtext" id="qText"></p>
+    </div>
+    <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <p class="qnote" id="qNote" hidden></p>
+    <div class="study" id="studyBlock" hidden>
+      <div class="study-card">
+        <div class="study-title">الكلمات المهمة</div>
+        <ul class="terms" id="termsList"></ul>
+      </div>
+      <div class="study-card explain-card">
+        <div class="study-title">الشرح</div>
+        <p class="explain-text" id="explainText"></p>
+      </div>
+    </div>
+    <div class="pagefoot">
+      <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
+      <button id="aboutBtn" type="button" class="foot-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="11.1" y="10.4" width="1.9" height="6.4" rx=".95" fill="currentColor"/><circle cx="12.05" cy="7.7" r="1.15" fill="currentColor"/></svg>
+        <span>عن التطبيق</span>
+      </button>
+      <button id="clearBtn" type="button" class="foot-btn danger">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.4 7V5.2c0-.7.6-1.2 1.2-1.2h2.8c.7 0 1.2.5 1.2 1.2V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.6 7.4l.8 11c.05.7.6 1.2 1.3 1.2h6.6c.7 0 1.25-.5 1.3-1.2l.8-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>مسح البيانات</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="termsView" hidden>
+    <div class="home-head">
+      <h2>المصطلحات العلمية</h2>
+      <p class="muted">٢٥ تعريف من القسم التاني في البنك. اقرأ التعريف، فكر في المصطلح، وبعدين اضغط «أظهر المصطلح».</p>
+    </div>
+    <div class="tcards" id="termsGrid"></div>
+    <div class="pagefoot">
+      <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
+      <button id="aboutBtnTerms" type="button" class="foot-btn"><span>عن التطبيق</span></button>
+    </div>
+  </section>
+
+  <section id="refsView" hidden>
+    <div class="home-head">
+      <h2>جداول ومراجع</h2>
+      <p class="muted">جداول القسم التالت في البنك: مراحل كمون الفعل، أنبوبة الأشعة، وأشكال المنحنيات بإجاباتها.</p>
+    </div>
+
+    <div class="ref-card">
+      <h3>مراحل كمون الفعل</h3>
+      <table class="ref-table">
+        <thead><tr><th>#</th><th>Phase</th><th>Voltage</th><th>Main events</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Hypopolarization</td><td dir="ltr">−70 → −55 mV</td><td>Na⁺ starts to inflow till ~ −55 mV</td></tr>
+          <tr><td>2</td><td>Depolarization</td><td dir="ltr">−55 → +30 mV</td><td>Voltage-gated Na⁺ channels open (Na⁺ inflow rush); fast process</td></tr>
+          <tr><td>3</td><td>Overshooting</td><td dir="ltr">+30 mV</td><td>Na⁺ influx continues till ~ +30 mV; Na⁺ channels close &amp; K⁺ channels open, allowing K⁺ efflux</td></tr>
+          <tr><td>4</td><td>Repolarization</td><td dir="ltr">+30 → −80 mV</td><td>K⁺ efflux; cell tries to restore resting state; slow process</td></tr>
+          <tr><td>5</td><td>Hyperpolarization</td><td dir="ltr">−80 → −70 mV</td><td>K⁺ efflux continues till ~ −80 mV; Na⁺/K⁺ ATPase pump starts to work</td></tr>
+        </tbody>
+      </table>
+      <ul class="ref-ar">
+        <li><b>Hypopolarization</b> = بداية دخول الصوديوم · <b>Depolarization</b> = فتح قنوات الصوديوم ودخول سريع</li>
+        <li><b>Overshooting</b> = تجاوز الصفر لحد +30 · <b>Repolarization</b> = خروج البوتاسيوم ورجوع الكمون</li>
+        <li><b>Hyperpolarization</b> = الكمون ينزل لـ −80 والمضخة تبدأ تشتغل</li>
+      </ul>
+    </div>
+
+    <div class="ref-card">
+      <h3>أنبوبة الأشعة السينية (X-ray tube)</h3>
+      <ol class="ref-list">
+        <li><b>Metal target</b>: الهدف المعدني (المصعد / anode)</li>
+        <li><b>Filament</b>: الفتيلة (الكاثود / cathode) اللي بتطلع الإلكترونات</li>
+        <li><b>High voltage</b>: الجهد العالي اللي بيسرّع الإلكترونات</li>
+        <li><b>Accelerated electrons</b>: الإلكترونات المتسارعة ناحية الهدف</li>
+        <li><b>X-rays</b>: الأشعة السينية الناتجة</li>
+      </ol>
+    </div>
+
+    <div class="ref-card">
+      <h3>شكل ١ · منحنى اللزوجة</h3>
+      <ol class="ref-list">
+        <li><b>Viscosity</b>: اللزوجة</li>
+        <li><b>Newtonian fluid</b>: مائع نيوتوني (لزوجته ثابتة)</li>
+        <li><b>Viscoplastic</b>: مائع بلاستيكي لزج</li>
+        <li><b>Shear-thinning fluid</b>: لزوجته تقل مع القص</li>
+        <li><b>Shear-thickening fluid</b>: لزوجته تزيد مع القص</li>
+      </ol>
+    </div>
+
+    <div class="ref-card">
+      <h3>شكل ٢ · منحنى الإجهاد والانفعال</h3>
+      <ol class="ref-list">
+        <li><b>Yield strength</b>: مقاومة الخضوع (بداية التشكل الدائم)</li>
+        <li><b>Fracture strength</b>: مقاومة الكسر</li>
+        <li><b>Ultimate tensile strength</b>: أقصى مقاومة شد</li>
+        <li><b>Necking</b>: تكون «الرقبة» قبل الكسر</li>
+        <li><b>Fracture</b>: الكسر</li>
+      </ol>
+    </div>
+
+    <div class="ref-card">
+      <h3>شكل ٣ · أنواع الإجهادات</h3>
+      <ol class="ref-list">
+        <li><b>Normal stress</b>: إجهاد عمودي</li>
+        <li><b>Shear stress</b>: إجهاد قص</li>
+        <li><b>Bending stress</b>: إجهاد انحناء</li>
+        <li><b>Torsion stress</b>: إجهاد لي/برم</li>
+        <li><b>Tensile stress</b>: إجهاد شد</li>
+        <li><b>Compressive stress</b>: إجهاد ضغط</li>
+      </ol>
+    </div>
+
+    <div class="ref-card">
+      <h3>شكل ٤ · منحنى الشدة والمدة</h3>
+      <ol class="ref-list">
+        <li><b>Threshold</b>: العتبة</li>
+        <li><b>2X threshold</b>: ضعف العتبة</li>
+        <li><b>Chronaxie</b>: الكروناكسي</li>
+        <li><b>Utilization time</b>: زمن الاستخدام</li>
+        <li><b>Normal neuron</b>: عصبون طبيعي</li>
+        <li><b>Diseased neuron</b>: عصبون مريض</li>
+      </ol>
+    </div>
+
+    <div class="pagefoot">
+      <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
+      <button id="aboutBtnRefs" type="button" class="foot-btn"><span>عن التطبيق</span></button>
+    </div>
+  </section>
+
+  <section id="mistakesView" hidden>
+    <div class="mistakes-head">
+      <h2>الأخطاء</h2>
+      <p id="mistakesSummary" class="muted"></p>
+    </div>
+    <div class="filters" id="mistakeFilters"></div>
+    <div id="mistakesList" class="mistakes-list"></div>
+  </section>
+</main>
+
+<nav class="navbar" id="navbar">
+  <button id="prevBtn" type="button" class="nav-btn">السابق</button>
+  <button id="nextBtn" type="button" class="nav-btn primary">التالي</button>
+</nav>
+
+<div class="modal" id="clearModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">مسح كل البيانات؟</h2>
+    <p>سيتم حذف كل إجاباتك وتقدمك في كل أجزاء البنك من هذا الجهاز. لا يمكن التراجع عن ذلك.</p>
+    <div class="modal-actions">
+      <button id="cancelClear" type="button" class="nav-btn">إلغاء</button>
+      <button id="confirmClear" type="button" class="nav-btn danger">مسح كل شيء</button>
+    </div>
+  </div>
+</div>
+<div class="modal intro-modal" id="introModal" hidden>
+  <div class="modal-card intro-card" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-warn">
+      <svg viewBox="0 0 64 60" width="60" height="56" role="img" aria-label="تنبيه" focusable="false">
+        <path d="M32 5 L59 54 H5 Z" fill="#ea580c" stroke="#ea580c" stroke-width="7" stroke-linejoin="round"/>
+        <rect x="29.4" y="20" width="5.2" height="18" rx="2.6" fill="#ffffff"/>
+        <circle cx="32" cy="46" r="3.1" fill="#ffffff"/>
+      </svg>
+    </div>
+    <h2 id="introTitle">قبل ما تدخل</h2>
+    <p class="intro-line">التطبيق ده مش مجاني.</p>
+    <p class="intro-line">تكلفة الاستخدام: دعوة واحدة صادقة إن محمد راضي ينجح.</p>
+    <p class="intro-line">مفيش كارت ولا فلوس ولا اشتراك، إحنا بنقبل دعوة بس.</p>
+    <p class="intro-line">والموضوع مش هزار، البايو فزيكس يوم ٢٤.</p>
+    <p class="intro-highlight">وصلي على النبي ﷺ</p>
+    <button id="introOk" type="button" class="nav-btn primary intro-ok">دعيتلك، يلا ندخل</button>
+  </div>
+</div>
+<div class="modal" id="aboutModal" hidden>
+  <div class="modal-card intro-card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">عن التطبيق</h2>
+    <p class="intro-line">بايو فزيكس (PHY261): ١٣٣ سؤال اختيار من متعدد + ٢٥ مصطلح علمي + جداول المراجع، كلهم من بنك الأسئلة اللي بعتّه.</p>
+    <p class="intro-line">البنك مفيهوش مفتاح إجابة، فكل إجابة هنا محلولة من محاضرات د. أحمد بيومي (أسابيع ١–١٠) ومكتوب جنبها سببها بالعربي.</p>
+    <p class="intro-line">تحت كل سؤال بعد ما تجاوب: الكلمات المهمة (English = عربي) وشرح قصير بالمصري.</p>
+    <p class="intro-line">إجاباتك وتقدمك محفوظين على الجهاز ده بس، مفيش حساب ولا سيرفر.</p>
+    <p class="intro-highlight">وصلي على النبي ﷺ</p>
+    <div class="about-actions">
+      <button id="aboutClose" type="button" class="nav-btn primary">تمام</button>
+      <button id="aboutShowIntro" type="button" class="nav-btn">اعرض رسالة الدخول</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
